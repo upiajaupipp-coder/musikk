@@ -1,0 +1,635 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎵 MelodyFlow - Music Player Modern</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .music-app {
+            width: 100%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #fff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 8px 20px;
+            gap: 10px;
+        }
+        
+        .search-bar input {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            padding: 8px;
+            width: 250px;
+            outline: none;
+        }
+        
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 24px;
+        }
+        
+        /* Player Section */
+        .player-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 24px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .cover-art {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover-art::before {
+            content: '♪';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            bottom: -20px;
+            right: -20px;
+        }
+        
+        .cover-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .now-playing {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .artist-name {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+        }
+        
+        /* Progress Bar */
+        .progress-section {
+            margin: 20px 0;
+        }
+        
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .control-btn:hover {
+            background: rgba(168, 85, 247, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .play-btn {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            width: 70px;
+            height: 70px;
+            font-size: 32px;
+        }
+        
+        /* Equalizer Visualizer */
+        .equalizer {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 20px 0;
+            height: 60px;
+        }
+        
+        .eq-bar {
+            width: 8px;
+            background: linear-gradient(180deg, #a855f7, #ec4899);
+            border-radius: 4px;
+            transition: height 0.1s ease;
+        }
+        
+        /* Volume Control */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .volume-control input {
+            width: 120px;
+            height: 4px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .volume-control input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #a855f7;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        /* Playlist Section */
+        .playlist-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 24px;
+            padding: 24px;
+        }
+        
+        .playlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .playlist-header h3 {
+            color: white;
+            font-size: 20px;
+        }
+        
+        .add-btn {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .playlist-items {
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        .playlist-items::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .playlist-items::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .playlist-items::-webkit-scrollbar-thumb {
+            background: #a855f7;
+            border-radius: 10px;
+        }
+        
+        .song-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .song-item:hover {
+            background: rgba(168, 85, 247, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .song-item.active {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(236, 72, 153, 0.4));
+            border-left: 3px solid #a855f7;
+        }
+        
+        .song-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .song-title {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .song-artist {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+        
+        .song-duration {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+        }
+        
+        .delete-song {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        
+        .delete-song:hover {
+            color: #ef4444;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 30px;
+            border-radius: 24px;
+            width: 400px;
+            max-width: 90%;
+        }
+        
+        .modal-content h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .modal-buttons button:first-child {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+        }
+        
+        .modal-buttons button:last-child {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .music-app {
+                padding: 16px;
+            }
+            .search-bar input {
+                width: 150px;
+            }
+        }
+        
+        .empty-playlist {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 40px;
+        }
+        
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="music-app">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🎵</div>
+                <h1>MelodyFlow</h1>
+            </div>
+            <div class="search-bar">
+                <span>🔍</span>
+                <input type="text" placeholder="Cari lagu..." id="searchInput">
+            </div>
+        </div>
+        
+        <div class="main-grid">
+            <!-- Player Section -->
+            <div class="player-section">
+                <div class="cover-art">
+                    <div class="cover-icon">🎵</div>
+                    <div class="now-playing" id="nowPlayingTitle">Belum ada lagu</div>
+                    <div class="artist-name" id="nowPlayingArtist">Pilih lagu dari playlist</div>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="time-info">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn" id="prevBtn">⏮</button>
+                    <button class="control-btn play-btn" id="playBtn">▶</button>
+                    <button class="control-btn" id="nextBtn">⏭</button>
+                </div>
+                
+                <div class="equalizer" id="equalizer">
+                    <div class="eq-bar" style="height: 20px;"></div>
+                    <div class="eq-bar" style="height: 35px;"></div>
+                    <div class="eq-bar" style="height: 25px;"></div>
+                    <div class="eq-bar" style="height: 45px;"></div>
+                    <div class="eq-bar" style="height: 30px;"></div>
+                    <div class="eq-bar" style="height: 40px;"></div>
+                    <div class="eq-bar" style="height: 22px;"></div>
+                    <div class="eq-bar" style="height: 38px;"></div>
+                </div>
+                
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                    <span id="volumePercent">70%</span>
+                </div>
+            </div>
+            
+            <!-- Playlist Section -->
+            <div class="playlist-section">
+                <div class="playlist-header">
+                    <h3>📋 Daftar Putar</h3>
+                    <button class="add-btn" id="addSongBtn">+ Tambah Lagu</button>
+                </div>
+                <div class="playlist-items" id="playlistItems">
+                    <div class="empty-playlist">Belum ada lagu. Klik "Tambah Lagu" untuk menambahkan!</div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            🎧 Nikmati musik favoritmu | SoundCloud & MP3 support | Visualizer aktif
+        </footer>
+    </div>
+    
+    <!-- Modal Tambah Lagu -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <h3>➕ Tambah Lagu Baru</h3>
+            <input type="text" id="songTitle" placeholder="Judul Lagu" autocomplete="off">
+            <input type="text" id="songArtist" placeholder="Nama Artis" autocomplete="off">
+            <input type="url" id="songUrl" placeholder="URL Lagu (MP3 atau SoundCloud)" autocomplete="off">
+            <small style="color: rgba(255,255,255,0.5); display: block; margin-top: 5px;">Contoh: https://example.com/song.mp3 atau link SoundCloud</small>
+            <div class="modal-buttons">
+                <button id="confirmAddBtn">Tambah</button>
+                <button id="cancelAddBtn">Batal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal URL Error -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <h3>⚠️ Error</h3>
+            <p id="errorMessage" style="color: white; margin: 20px 0;">URL tidak valid atau lagu tidak dapat dimuat!</p>
+            <div class="modal-buttons">
+                <button id="closeErrorBtn" style="background: linear-gradient(135deg, #a855f7, #ec4899);">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Playlist
+        let playlist = [];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let audio = new Audio();
+        
+        // DOM Elements
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const currentTimeSpan = document.getElementById('currentTime');
+        const durationSpan = document.getElementById('duration');
+        const nowPlayingTitle = document.getElementById('nowPlayingTitle');
+        const nowPlayingArtist = document.getElementById('nowPlayingArtist');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumePercent = document.getElementById('volumePercent');
+        const playlistDiv = document.getElementById('playlistItems');
+        const searchInput = document.getElementById('searchInput');
+        const addSongBtn = document.getElementById('addSongBtn');
+        const addModal = document.getElementById('addModal');
+        const confirmAddBtn = document.getElementById('confirmAddBtn');
+        const cancelAddBtn = document.getElementById('cancelAddBtn');
+        const errorModal = document.getElementById('errorModal');
+        const closeErrorBtn = document.getElementById('closeErrorBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        // Equalizer bars
+        const eqBars = document.querySelectorAll('.eq-bar');
+        
+        // Sample songs (dummy)
+        const defaultSongs = [
+            { title: "Summer Breeze", artist: "Dream Wave", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+            { title: "Midnight Journey", artist: "Neon Lights", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+            { title: "Echoes of Time", artist: "The Echoes", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" }
+        ];
+        
+        // Initialize default songs
+        defaultSongs.forEach(song => {
+            playlist.push({ ...song });
+        });
+        
+        // Load song
+        function loadSong(index) {
+            if (playlist.length === 0) {
+                nowPlayingTitle.textContent = "Belum ada lagu";
+                nowPlayingArtist.textContent = "Tambah lagu dari playlist";
+                return;
+            }
+            
+            if (index < 0) index = 0;
+            if (index >= playlist.length) index = playlist.length - 1;
+            currentIndex = index;
+            
+            const song = playlist[currentIndex];
+            nowPlayingTitle.textContent = song.title;
+            nowPlayingArtist.textContent = song.artist;
+            
+            audio.src = song.url;
+            audio.load();
+            
+            if (isPlaying) {
+                audio.play().catch(e => {
+                    console.log("Play error:", e);
+                    showError("Gagal memutar lagu. Periksa URL.");
+                    isPlaying = false;
+                    updatePlayButton();
+                });
+            }
+            
+            updatePlaylistUI();
+        }
+        
+        // Play/Pause
+        function togglePlay() {
+            if (playlist.length === 0) {
+                showError("Tidak ada lagu dalam playlist!");
+                return;
+            }
+            
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                playBtn.textContent = '▶';
+                stopVisualizer();
+            } else {
+                if (audio.src === '') {
+                    loadSong(currentIndex);
+                }
+                audio.play().catch(e => {
+                    showError("Tidak dapat m
